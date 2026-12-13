@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>점심 파이터 — 오늘의 메뉴 결정전</title>
+  <meta name="description" content="먹고 싶은 메뉴를 골라 10초 랜덤 배틀을 시작하세요. 최후의 음식이 오늘의 점심!">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="./" class="brand">LUNCH<span>FIGHTER</span><i>점심 파이터</i></a>
+    <div class="header-actions">
+      <span class="header-tag">고민 끝. 한 판 붙자.</span>
+      <button id="share" class="share-button">링크 공유 ↗</button>
+    </div>
+  </header>
+  <main>
+    <section id="selection">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">오늘의 메뉴 결정전</div>
+          <h1>점심의 왕좌는<br><span>누구의 것?</span></h1>
+          <p>먹고 싶은 선수들을 골라주세요.<br>10초의 맞장, 승부는 운에 맡깁니다.</p>
+        </div>
+        <div class="ticket">
+          <span>THE LUNCH CHAMPIONSHIP</span>
+          <strong><span id="roster-total">20</span>명의 선수<br>단 하나의 점심.</strong>
+          <div>랜덤 대진 · 10초 배틀 · 최후의 1인</div>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2><span class="step">01</span> 출전 선수 선택</h2>
+        <button id="toggle" class="text-button">전체 해제</button>
+      </div>
+      <div id="menu-feedback" role="status" aria-live="polite"></div>
+      <div class="cards" id="cards"></div>
+      <div class="start-bar">
+        <div>
+          <strong id="selected-count">20명 출전 준비 완료</strong>
+          <span>최소 2명을 선택해 주세요.</span>
+        </div>
+        <button id="start" class="primary">대진표 만들기 <span>↗</span></button>
+      </div>
+    </section>
+
+    <section id="tournament" hidden>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">THE LUNCH CHAMPIONSHIP</div>
+          <h1 class="battle-title">오늘의 점심 결정전</h1>
+        </div>
+        <button class="text-button" id="reset">선수 다시 선택</button>
+      </div>
+      <div class="game-layout">
+        <div>
+          <div class="arena" id="arena">
+            <div class="arena-top">
+              <span id="round-label">8강 · 1경기</span>
+              <div class="arena-options">
+                <button id="sound-toggle" aria-pressed="true">효과음 켜짐</button>
+                <span class="live" id="status">READY</span>
+              </div>
+            </div>
+            <div class="combat-hud">
+              <div class="health-player" id="hud-a">
+                <div class="hud-name-row">
+                  <strong id="name-a"></strong>
+                  <span class="hud-hp-num" id="hp-label-a">100 HP</span>
+                </div>
+                <div class="health-track">
+                  <div id="hp-delay-a" class="health-delay"></div>
+                  <div id="hp-a" class="health-fill"></div>
+                </div>
+                <div class="power-row">
+                  <div class="power-track"><div id="power-a" class="power-fill"></div></div>
+                  <small id="power-label-a">SUPER</small>
+                </div>
+              </div>
+
+              <div class="countdown" id="countdown">10<span>SECONDS</span></div>
+
+              <div class="health-player opponent" id="hud-b">
+                <div class="hud-name-row">
+                  <span class="hud-hp-num" id="hp-label-b">100 HP</span>
+                  <strong id="name-b"></strong>
+                </div>
+                <div class="health-track">
+                  <div id="hp-delay-b" class="health-delay"></div>
+                  <div id="hp-b" class="health-fill"></div>
+                </div>
+                <div class="power-row">
+                  <small id="power-label-b">SUPER</small>
+                  <div class="power-track"><div id="power-b" class="power-fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fight-stage" id="fight-stage">
+              <div class="stage-camera" id="stage-camera">
+                <canvas class="vfx-canvas vfx-bg" id="vfx-bg" aria-hidden="true"></canvas>
+                <div class="fighter left" id="fighter-a"></div>
+                <div class="fighter right" id="fighter-b"></div>
+                <canvas class="vfx-canvas vfx-fg" id="vfx-fg" aria-hidden="true"></canvas>
+              </div>
+              <canvas class="vfx-canvas vfx-screen" id="vfx-screen" aria-hidden="true"></canvas>
+              <div class="finisher-cutin" id="finisher-cutin" aria-hidden="true">
+                <div class="cutin-band">
+                  <div class="cutin-portrait" id="cutin-portrait"></div>
+                  <div class="cutin-text">
+                    <span class="cutin-tag">FINAL STRIKE</span>
+                    <strong id="cutin-name"></strong>
+                    <em id="cutin-move"></em>
+                  </div>
+                </div>
+              </div>
+              <div class="combo-badge left" id="combo-a" aria-hidden="true"></div>
+              <div class="combo-badge right" id="combo-b" aria-hidden="true"></div>
+              <div class="versus" id="versus">VS</div>
+              <div class="hit-effect" id="hit-effect" aria-hidden="true"></div>
+              <div class="combo-callout" id="combo-callout" aria-hidden="true"></div>
+            </div>
+
+            <div class="battle-message" id="message" aria-live="polite">선수 입장! 첫 경기를 시작하세요.</div>
+          </div>
+
+          <div class="battle-controls">
+            <p id="hint">모든 선수의 승률은 똑같이 50%!</p>
+            <button class="primary" id="fight">토너먼트 시작 →</button>
+          </div>
+          <section class="champion" id="champion" hidden aria-live="polite"></section>
+        </div>
+
+        <aside class="bracket-panel">
+          <div class="section-head">
+            <h2>대진표</h2>
+            <span class="small">TOURNAMENT</span>
+          </div>
+          <p class="bracket-note">승자는 자동으로 다음 라운드 진출</p>
+          <div id="bracket"></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <span>LUNCH FIGHTER CLUB</span>
+      <span>취향으로 고르고, 운명으로 결정.</span>
+    </footer>
+  </main>
+
+  <script src="combat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
