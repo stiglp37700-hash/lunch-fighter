@@ -229,7 +229,7 @@ h2 {
   background-position: var(--pos);
   aspect-ratio: 1 !important;
   background-repeat: no-repeat;
-  clip-path: inset(1.5% 2% 4% 2%);
+  clip-path: inset(0% 2% 4% 2%);
 }
 .card .character {
   margin: 8px auto 0;
@@ -361,8 +361,56 @@ footer {
 .arena.climax {
   box-shadow: 0 10px 32px rgba(255, 92, 41, 0.22);
 }
+.arena.final-stage {
+  background: #221b17;
+  color: #f8f2e4;
+  border-color: #20231f;
+  box-shadow: 0 14px 38px rgba(255, 118, 36, 0.26);
+}
+.arena.final-stage .arena-top {
+  color: #ffe28a;
+}
+.arena.final-stage #sound-toggle,
+.arena.final-stage #speed-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 226, 138, 0.35);
+  color: #fff3cf;
+}
+.arena.final-stage #sound-toggle:hover,
+.arena.final-stage #speed-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.arena.final-stage .hud-hp-num,
+.arena.final-stage .countdown span {
+  color: #d6c5a3;
+}
+.arena.final-stage .countdown {
+  color: #fff6dc;
+}
+.arena.final-stage .countdown.urgent {
+  color: #ff6e3a;
+}
+.arena.final-stage .health-track {
+  background: #3d3129;
+  border-color: #f6c453;
+}
+.arena.final-stage .power-track {
+  background: #3d3129;
+  border-color: #7c6248;
+}
+.arena.final-stage .power-row small {
+  color: #d6b67c;
+}
+.arena.final-stage .battle-message {
+  background: #2c231e;
+  border-top-color: #5b4432;
+  color: #fff3d6;
+}
 .arena.finished {
   background: #e7edda;
+}
+.arena.final-stage.finished {
+  background: #221b17;
 }
 
 .arena-top {
@@ -376,9 +424,10 @@ footer {
 .arena-options {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
-#sound-toggle {
+#sound-toggle,
+#speed-toggle {
   font-size: 12px;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.45);
@@ -388,9 +437,18 @@ footer {
   color: #2f3a27;
   transition: background .15s, border-color .15s;
 }
-#sound-toggle:hover {
+#speed-toggle.fast {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--green);
+}
+#sound-toggle:hover,
+#speed-toggle:hover {
   background: rgba(255, 255, 255, 0.8);
   border-color: #6d7b5e;
+}
+#speed-toggle.fast:hover {
+  background: #323730;
 }
 .live {
   background: var(--ink);
@@ -638,7 +696,7 @@ footer {
   transform-origin: 50% 88%;
   transform: rotate(var(--lean, 0deg)) scaleX(var(--sx, 1)) scaleY(var(--sy, 1));
   filter: drop-shadow(0 6px 5px rgba(32, 42, 22, 0.22));
-  clip-path: inset(1.5% 2% 4% 2%);
+  clip-path: inset(0% 2% 4% 2%);
   will-change: transform, filter;
 }
 .combat-sprite.neutral-combat {
@@ -658,6 +716,9 @@ footer {
 }
 .fighter.charging .combat-sprite {
   filter: drop-shadow(0 0 14px var(--aura, #ff7b29)) drop-shadow(0 0 26px var(--aura, #ff5c29));
+}
+.fighter.overdrive .combat-sprite {
+  filter: drop-shadow(0 0 10px #ff5c29) drop-shadow(0 0 20px rgba(255, 196, 54, 0.85));
 }
 .fighter.dodging .combat-sprite {
   opacity: 0.72;

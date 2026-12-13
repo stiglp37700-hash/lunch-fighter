@@ -1,26 +1,26 @@
 const FIGHTER_THEMES = {
-  '쌀국수': { color: '#5fb83c', glow: '#a9f062', spark: '#e8ffb5', move: '허브 풍압권' },
-  '라멘': { color: '#e87823', glow: '#ffb84d', spark: '#ffe6a3', move: '진국 수리검 연격' },
-  '김치찜': { color: '#d93025', glow: '#ff6b4a', spark: '#ffc4b0', move: '묵은지 천지강타' },
-  '치킨': { color: '#f29c18', glow: '#ffd644', spark: '#fff3ad', move: '황금 바삭 훅' },
-  '칼국수': { color: '#4f9c76', glow: '#98e8be', spark: '#e6fff2', move: '면발 태풍각' },
-  '돈가스': { color: '#d98a16', glow: '#ffcc3d', spark: '#fff0b3', move: '황금 방패 브레이커' },
-  '마라탕': { color: '#cc1f2b', glow: '#ff5247', spark: '#ffd066', move: '마라 얼얼 뇌격' },
-  '엽떡': { color: '#ff3314', glow: '#ff812b', spark: '#ffe07d', move: '지옥 매운맛 폭발' },
-  '햄버거': { color: '#e0691f', glow: '#ffb047', spark: '#ffe5a8', move: '트리플 스택 스매시' },
-  '찜닭': { color: '#a8561e', glow: '#f09c48', spark: '#ffe0b3', move: '당면 휘감기 쇄도' },
-  '피자': { color: '#eb4d24', glow: '#ffba3b', spark: '#fff0a6', move: '치즈 회오리 킥' },
-  '국밥': { color: '#c45e27', glow: '#ffa252', spark: '#fff2d6', move: '뚝배기 대지분쇄' },
-  '파스타': { color: '#d94c26', glow: '#ffba42', spark: '#fff0bd', move: '알덴테 일섬' },
-  '짬뽕': { color: '#e32b1e', glow: '#ff7d2e', spark: '#ffde7a', move: '불맛 해물 화염권' },
-  '자장면': { color: '#38322c', glow: '#ff9633', spark: '#ffe082', move: '춘장 흑섬격' },
-  '회': { color: '#1b99b8', glow: '#6de6ff', spark: '#e0fbff', move: '일도양단 회칼참' },
-  '초밥': { color: '#f0633c', glow: '#ffa27a', spark: '#ffe8d6', move: '초고속 연어 일섬' },
-  '덮밥': { color: '#d97a1e', glow: '#ffc247', spark: '#fff1b8', move: '풀토핑 메테오' },
-  '육회비빔밥': { color: '#d62828', glow: '#ffbe2e', spark: '#fff099', move: '노른자 폭발권' },
-  '족발': { color: '#de4d7a', glow: '#ff94b8', spark: '#ffe0ec', move: '콜라겐 핑크 임팩트' }
+  '쌀국수': { color: '#5fb83c', glow: '#a9f062', spark: '#e8ffb5', move: '허브 풍압권', style: 'noodle', icon: '🌿' },
+  '라멘': { color: '#e87823', glow: '#ffb84d', spark: '#ffe6a3', move: '진국 수리검 연격', style: 'noodle', icon: '🍜' },
+  '김치찜': { color: '#d93025', glow: '#ff6b4a', spark: '#ffc4b0', move: '묵은지 천지강타', style: 'steam', icon: '🥘' },
+  '치킨': { color: '#f29c18', glow: '#ffd644', spark: '#fff3ad', move: '황금 바삭 훅', style: 'crunch', icon: '🍗' },
+  '칼국수': { color: '#4f9c76', glow: '#98e8be', spark: '#e6fff2', move: '면발 태풍각', style: 'noodle', icon: '🌪️' },
+  '돈가스': { color: '#d98a16', glow: '#ffcc3d', spark: '#fff0b3', move: '황금 방패 브레이커', style: 'crunch', icon: '🛡️' },
+  '마라탕': { color: '#cc1f2b', glow: '#ff5247', spark: '#ffd066', move: '마라 얼얼 뇌격', style: 'lightning', icon: '⚡' },
+  '엽떡': { color: '#ff3314', glow: '#ff812b', spark: '#ffe07d', move: '지옥 매운맛 폭발', style: 'fire', icon: '🔥' },
+  '햄버거': { color: '#e0691f', glow: '#ffb047', spark: '#ffe5a8', move: '트리플 스택 스매시', style: 'crunch', icon: '🍔' },
+  '찜닭': { color: '#a8561e', glow: '#f09c48', spark: '#ffe0b3', move: '당면 휘감기 쇄도', style: 'lightning', icon: '⚡' },
+  '피자': { color: '#eb4d24', glow: '#ffba3b', spark: '#fff0a6', move: '치즈 회오리 킥', style: 'cheese', icon: '🍕' },
+  '국밥': { color: '#c45e27', glow: '#ffa252', spark: '#fff2d6', move: '뚝배기 대지분쇄', style: 'steam', icon: '💨' },
+  '파스타': { color: '#d94c26', glow: '#ffba42', spark: '#fff0bd', move: '알덴테 일섬', style: 'blade', icon: '⚔️' },
+  '짬뽕': { color: '#e32b1e', glow: '#ff7d2e', spark: '#ffde7a', move: '불맛 해물 화염권', style: 'fire', icon: '🔥' },
+  '자장면': { color: '#38322c', glow: '#ff9633', spark: '#ffe082', move: '춘장 흑섬격', style: 'noodle', icon: '🖤' },
+  '회': { color: '#1b99b8', glow: '#6de6ff', spark: '#e0fbff', move: '일도양단 회칼참', style: 'blade', icon: '⚔️' },
+  '초밥': { color: '#f0633c', glow: '#ffa27a', spark: '#ffe8d6', move: '초고속 연어 일섬', style: 'blade', icon: '⚔️' },
+  '덮밥': { color: '#d97a1e', glow: '#ffc247', spark: '#fff1b8', move: '풀토핑 메테오', style: 'crunch', icon: '💥' },
+  '육회비빔밥': { color: '#d62828', glow: '#ffbe2e', spark: '#fff099', move: '노른자 폭발권', style: 'yolk', icon: '🌕' },
+  '족발': { color: '#de4d7a', glow: '#ff94b8', spark: '#ffe0ec', move: '콜라겐 핑크 임팩트', style: 'ribbon', icon: '🎀' }
 };
-const DEFAULT_THEME = { color: '#ff5c29', glow: '#ffad42', spark: '#fff0a6', move: '점심 왕좌 필살기' };
+const DEFAULT_THEME = { color: '#ff5c29', glow: '#ffad42', spark: '#fff0a6', move: '점심 왕좌 필살기', style: 'crunch', icon: '💥' };
 
 const foods = [
   ['쌀국수', '향긋한 한 방 · 허브 권법'],
@@ -245,11 +245,12 @@ function current() {
 
 function displayMatch() {
   const m = current();
-  Combat.setup(foods[m.a], foods[m.b]);
-  $('round-label').textContent = `${roundName(roundIndex)} · ${matchIndex + 1}경기`;
+  const isFinal = roundIndex === rounds.length - 1;
+  $('arena').className = isFinal ? 'arena final-stage' : 'arena';
+  Combat.setup(foods[m.a], foods[m.b], { isFinal });
+  $('round-label').textContent = isFinal ? '🏆 결승 · CHAMPIONSHIP FINAL' : `${roundName(roundIndex)} · ${matchIndex + 1}경기`;
   $('countdown').className = 'countdown';
   $('countdown').innerHTML = '10<span>SECONDS</span>';
-  $('arena').className = 'arena';
   $('status').className = 'live';
   $('status').textContent = 'READY';
   renderBracket();
